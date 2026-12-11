@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* 달범당 팔레트 (디자인 시안 기준) */
+@theme {
+  --color-lav: #F3ECF7;
+  --color-lav-soft: #F1EAF6;
+  --color-field: #FBF8FD;
+  --color-line: #E3D8EC;
+  --color-line-strong: #CBBDD8;
+  --color-ink: #2B2645;
+  --color-ink-body: #3D3858;
+  --color-sub: #625B7C;
+  --color-hint: #8C85A3;
+  --color-navy: #2F2A52;
+  --color-cream: #FFF8EC;
+  --color-pink: #E79AA6;
+  --color-pink-deep: #C86A7C;
+  --color-pink-text: #A84B62;
+  --color-pink-bg: #FBE3E7;
+  --color-gold: #D9B45E;
+  --color-gold-soft: #F2D88E;
+  --color-gold-text: #7A5C1C;
+  --font-sans: var(--font-noto), "Apple SD Gothic Neo", sans-serif;
+  --font-serif: var(--font-batang), serif;
+}
+
+body {
+  background: var(--color-lav);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+input::placeholder { color: var(--color-hint); }
+
+@keyframes bb-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes bb-spin { to { transform: rotate(360deg) } }
+@keyframes bb-twinkle { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes bb-fill { from { width: 4% } to { width: 100% } }
+.bb-bob { animation: bb-bob 2.4s ease-in-out infinite }
+.bb-spin { animation: bb-spin 14s linear infinite; transform-origin: 50% 50% }
+.bb-tw { animation: bb-twinkle 1.8s ease-in-out infinite }
+.bb-fill { animation: bb-fill var(--bb-duration, 2.4s) ease-out forwards }
+@media (prefers-reduced-motion: reduce) {
+  .bb-bob, .bb-spin, .bb-tw { animation: none }
+}
